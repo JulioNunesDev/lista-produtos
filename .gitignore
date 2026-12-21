@@ -1,0 +1,16 @@
+# Chaves e segredos — nunca subir
+.env
+.env.*
+*.env
+*.key
+*.pem
+*secret*
+*credentials*
+service_role*
+supabase-service-role*
+
+# Sistema / editor
+.DS_Store
+.vscode/
+.idea/
+node_modules/
