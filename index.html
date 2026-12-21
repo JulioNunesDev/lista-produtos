@@ -471,8 +471,8 @@ function render() {
           ${p.bought
             ? `<button class="btn-undo" data-act="undo" data-id="${esc(p.id)}">↩ Desfazer</button>`
             : `<button class="btn-buy" data-act="buy" data-id="${esc(p.id)}">✓ Comprei</button>`}
-          ${p.url ? `<a class="btn-ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Abrir link</a>` : ""}
           <button class="btn-ghost" data-act="edit" data-id="${esc(p.id)}">Editar</button>
+          <button class="btn-ghost" data-act="remove" data-id="${esc(p.id)}" style="color:#b71c1c">Remover</button>
         </div>
       </div>
     </article>`;
@@ -568,6 +568,14 @@ $("#list").addEventListener("click", (e) => {
   if (b.dataset.act === "buy") setBought(b.dataset.id, true);
   if (b.dataset.act === "undo") setBought(b.dataset.id, false);
   if (b.dataset.act === "edit") openEdit(b.dataset.id);
+  if (b.dataset.act === "remove") {
+    const item = products.find((x) => String(x.id) === String(b.dataset.id));
+    if (!confirm(`Remover "${item ? item.name : "produto"}" da lista?`)) return;
+    store.remove(b.dataset.id).then(() => {
+      products = products.filter((x) => String(x.id) !== String(b.dataset.id));
+      render(); toast("Produto removido");
+    }).catch(() => toast("Não removeu. Confira a internet."));
+  }
 });
 
 $("#editCancel").addEventListener("click", () => $("#editDialog").close());
